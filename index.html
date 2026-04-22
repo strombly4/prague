@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prague Czech Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5efe4;
+    --warm: #ede4d3;
+    --paper: #faf6ef;
+    --red: #c0392b;
+    --red-dark: #922b21;
+    --red-light: #e8b4b0;
+    --ink: #2c1f14;
+    --ink-mid: #5a3e2b;
+    --ink-light: #9a7f68;
+    --gold: #c9943a;
+    --shadow: rgba(44,31,20,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--warm);
+    background-image:
+      radial-gradient(ellipse at 10% 0%, #e8d5c4 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 100%, #d4c4b0 0%, transparent 50%);
+    font-family: 'Source Serif 4', Georgia, serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  /* ── HEADER ── */
+  header {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 2.5rem;
+    position: relative;
+  }
+
+  .header-flag {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    width: 60px;
+    height: 36px;
+    margin: 0 auto 1rem;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  .flag-blue {
+    width: 0;
+    height: 0;
+    border-top: 18px solid transparent;
+    border-bottom: 18px solid transparent;
+    border-left: 30px solid #11457e;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-100%);
+  }
+  .flag-stripe {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .flag-white { flex: 1; background: #fff; }
+  .flag-red { flex: 1; background: #d7141a; }
+
+  /* Simple SVG flag */
+  .czech-flag {
+    width: 60px;
+    height: 36px;
+    margin: 0 auto 1rem;
+    display: block;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    color: var(--ink);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.4rem;
+  }
+  h1 em {
+    color: var(--red);
+    font-style: italic;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+    color: var(--ink-mid);
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 1.2rem;
+  }
+
+  .divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--ink-light), transparent);
+    margin: 1rem auto;
+    max-width: 300px;
+  }
+
+  /* ── SHARE BAR ── */
+  .share-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+  }
+
+  .share-btn {
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    padding: 0.45rem 1.2rem;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    box-shadow: 0 2px 6px var(--shadow);
+  }
+  .share-btn:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .share-btn:active { transform: translateY(0); }
+  .share-btn.secondary {
+    background: transparent;
+    color: var(--red);
+    border: 1.5px solid var(--red);
+    box-shadow: none;
+  }
+  .share-btn.secondary:hover { background: var(--red); color: #fff; }
+
+  .copy-toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: #fff;
+    padding: 0.6rem 1.4rem;
+    border-radius: 24px;
+    font-size: 0.85rem;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+    z-index: 100;
+  }
+  .copy-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ── FILTER TABS ── */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .tab {
+    background: var(--paper);
+    border: 1.5px solid var(--ink-light);
+    border-radius: 20px;
+    padding: 0.35rem 1rem;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.82rem;
+    color: var(--ink-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab:hover { border-color: var(--red); color: var(--red); }
+  .tab.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+  /* ── SEARCH ── */
+  .search-wrap {
+    max-width: 380px;
+    margin: 0 auto 2rem;
+    position: relative;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 0.6rem 1rem 0.6rem 2.4rem;
+    border: 1.5px solid var(--ink-light);
+    border-radius: 24px;
+    background: var(--paper);
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-wrap input:focus { border-color: var(--red); }
+  .search-wrap input::placeholder { color: var(--ink-light); }
+  .search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-light);
+    font-size: 0.9rem;
+  }
+
+  /* ── SECTION LABELS ── */
+  .section-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--red);
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  /* ── CARDS GRID ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: var(--paper);
+    border-radius: 10px;
+    padding: 1.2rem 1.2rem 1rem;
+    box-shadow: 0 2px 10px var(--shadow), inset 0 0 0 1px rgba(44,31,20,0.06);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+    animation: fadeUp 0.4s ease both;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px var(--shadow);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--red);
+    opacity: 0.7;
+  }
+
+  .card-category {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .card-czech {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 0.25rem;
+  }
+
+  .card-phonetic {
+    font-size: 0.88rem;
+    color: var(--red-dark);
+    font-style: italic;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .card-english {
+    font-size: 0.95rem;
+    color: var(--ink-mid);
+    border-top: 1px solid var(--warm);
+    padding-top: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-tip {
+    font-size: 0.75rem;
+    color: var(--ink-light);
+    font-style: italic;
+    margin-top: -0.3rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+
+  /* ── AUDIO BUTTON ── */
+  .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: none;
+    border: 1.5px solid var(--red-light);
+    border-radius: 20px;
+    padding: 0.3rem 0.75rem;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.78rem;
+    color: var(--red);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .audio-btn:hover { background: var(--red); color: #fff; border-color: var(--red); }
+  .audio-btn.playing { background: var(--red); color: #fff; border-color: var(--red); }
+  .audio-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+  /* ── TIP CARD ── */
+  .tip-banner {
+    max-width: 880px;
+    margin: 2rem auto 0;
+    background: linear-gradient(135deg, #922b21 0%, #c0392b 100%);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    color: #fff;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    box-shadow: 0 4px 14px rgba(192,57,43,0.3);
+  }
+  .tip-banner-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .tip-banner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+  .tip-banner p { font-size: 0.85rem; opacity: 0.9; line-height: 1.5; font-weight: 300; }
+
+  .no-results {
+    text-align: center;
+    color: var(--ink-light);
+    font-style: italic;
+    grid-column: 1 / -1;
+    padding: 2rem;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: #fff; padding: 0; }
+    .share-bar, .tabs, .search-wrap, .audio-btn, .tip-banner { display: none; }
+    .card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+    h1 { font-size: 1.8rem; }
+  }
+
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="czech-flag" viewBox="0 0 60 36" xmlns="http://www.w3.org/2000/svg">
+    <rect width="60" height="18" fill="#fff"/>
+    <rect y="18" width="60" height="18" fill="#d7141a"/>
+    <polygon points="0,0 30,18 0,36" fill="#11457e"/>
+  </svg>
+  <h1>Czech for <em>Prague</em></h1>
+  <p class="subtitle">A polite tourist's pocket cheat sheet</p>
+  <hr class="divider">
+  <div class="share-bar">
+    <button class="share-btn" onclick="shareSheet()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      Share with travel partners
+    </button>
+    <button class="share-btn secondary" onclick="window.print()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Print / Save PDF
+    </button>
+  </div>
+</header>
+
+<div class="tabs" id="tabs">
+  <button class="tab active" data-cat="all" onclick="filterCat(this)">All</button>
+  <button class="tab" data-cat="essentials" onclick="filterCat(this)">Essentials</button>
+  <button class="tab" data-cat="greetings" onclick="filterCat(this)">Greetings</button>
+  <button class="tab" data-cat="food" onclick="filterCat(this)">Food & Drink</button>
+  <button class="tab" data-cat="navigation" onclick="filterCat(this)">Getting Around</button>
+  <button class="tab" data-cat="shopping" onclick="filterCat(this)">Shopping</button>
+  <button class="tab" data-cat="social" onclick="filterCat(this)">Being Polite</button>
+</div>
+
+<div class="search-wrap">
+  <span class="search-icon">🔍</span>
+  <input type="text" id="searchBox" placeholder="Search words or phrases…" oninput="filterSearch()" />
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="tip-banner">
+  <span class="tip-banner-icon">💡</span>
+  <div>
+    <h3>Pronunciation tip</h3>
+    <p>Czech is phonetic — every letter is pronounced. The háček (ˇ) softens consonants: š = "sh", č = "ch", ž = "zh". The ř (as in Dvořák) is uniquely Czech — a rolled r with a zh sound layered on top. Don't stress about it; locals will be charmed by any effort!</p>
+  </div>
+</div>
+
+<div class="copy-toast" id="toast">📋 Link copied to clipboard!</div>
+
+<script>
+const phrases = [
+  // ESSENTIALS
+  { czech: "Ano", phonetic: "AH-no", english: "Yes", category: "essentials", tip: "Simple and clear — use freely." },
+  { czech: "Ne", phonetic: "NEH", english: "No", category: "essentials", tip: "" },
+  { czech: "Prosím", phonetic: "PRO-seem", english: "Please / Here you go / Excuse me", category: "essentials", tip: "The most versatile word in Czech. Use it when asking, offering, or excusing yourself." },
+  { czech: "Děkuji", phonetic: "DYEH-koo-yee", english: "Thank you", category: "essentials", tip: "Casually shortened to 'Díky' (DEE-ky) among friends." },
+  { czech: "Promiňte", phonetic: "PRO-min-teh", english: "Excuse me / I'm sorry", category: "essentials", tip: "Use to get someone's attention or when bumping into someone." },
+  { czech: "Pomoc!", phonetic: "POH-mots", english: "Help!", category: "essentials", tip: "Emergency word — hopefully you won't need it." },
+  { czech: "Nerozumím", phonetic: "neh-ROH-zoo-meem", english: "I don't understand", category: "essentials", tip: "Locals will appreciate you trying — this is a polite way to signal you need help." },
+  { czech: "Mluvíte anglicky?", phonetic: "mluh-VEE-teh ANG-lits-ky", english: "Do you speak English?", category: "essentials", tip: "Most people in tourist areas do; asking first is polite." },
+
+  // GREETINGS
+  { czech: "Dobrý den", phonetic: "DOH-bree den", english: "Good day (formal hello)", category: "greetings", tip: "Standard greeting for strangers, shops, and restaurants." },
+  { czech: "Ahoj", phonetic: "AH-hoy", english: "Hi / Bye (informal)", category: "greetings", tip: "Casual — use with people your age or younger, or once you've warmed up." },
+  { czech: "Dobré ráno", phonetic: "DOH-breh RAH-no", english: "Good morning", category: "greetings", tip: "Until about 10am." },
+  { czech: "Dobrý večer", phonetic: "DOH-bree VEH-cher", english: "Good evening", category: "greetings", tip: "From dusk onwards." },
+  { czech: "Na shledanou", phonetic: "nah SKHLEH-dah-noh", english: "Goodbye (formal)", category: "greetings", tip: "A warm farewell — shows respect." },
+
+  // FOOD & DRINK
+  { czech: "Jídelní lístek, prosím", phonetic: "YEE-del-nyee LEES-tek, PRO-seem", english: "Menu, please", category: "food", tip: "" },
+  { czech: "Jedno pivo, prosím", phonetic: "YED-no PEE-vo, PRO-seem", english: "One beer, please", category: "food", tip: "Czech beer (pivo) is world-famous. Pilsner Urquell and Kozel are local favourites." },
+  { czech: "Vodu, prosím", phonetic: "VOH-doo, PRO-seem", english: "Water, please", category: "food", tip: "Tap water is safe to drink in Prague." },
+  { czech: "Účet, prosím", phonetic: "OO-chet, PRO-seem", english: "The bill, please", category: "food", tip: "Tipping 10–15% is appreciated in restaurants." },
+  { czech: "Na zdraví!", phonetic: "nah ZDRAH-vee", english: "Cheers! (To your health!)", category: "food", tip: "Always make eye contact when clinking glasses — it's considered rude not to!" },
+  { czech: "Bez masa", phonetic: "betz MAH-sah", english: "Without meat", category: "food", tip: "Handy for vegetarians. Czech cuisine is meat-heavy." },
+  { czech: "Je to dobré", phonetic: "yeh toh DOH-breh", english: "It's good / It's fine", category: "food", tip: "Great for complimenting a meal or reassuring someone." },
+
+  // NAVIGATION
+  { czech: "Kde je…?", phonetic: "gdeh yeh", english: "Where is…?", category: "navigation", tip: "Follow with a landmark: 'Kde je metro?' (Where is the metro?)" },
+  { czech: "Vlevo", phonetic: "VLEH-vo", english: "Left", category: "navigation", tip: "" },
+  { czech: "Vpravo", phonetic: "VPRAH-vo", english: "Right", category: "navigation", tip: "" },
+  { czech: "Rovně", phonetic: "ROV-nyeh", english: "Straight ahead", category: "navigation", tip: "" },
+  { czech: "Jak se dostanu na…?", phonetic: "yak seh DOH-stah-noo nah", english: "How do I get to…?", category: "navigation", tip: "Point to a map if you can't pronounce the destination name." },
+  { czech: "Metro / Tramvaj", phonetic: "MET-ro / TRAM-vay", english: "Subway / Tram", category: "navigation", tip: "Prague's tram network is excellent. Validate your ticket!" },
+  { czech: "Zastávka", phonetic: "ZAH-stahv-kah", english: "Stop (bus/tram stop)", category: "navigation", tip: "" },
+
+  // SHOPPING
+  { czech: "Kolik to stojí?", phonetic: "KOH-lik toh STOY-ee", english: "How much does it cost?", category: "shopping", tip: "" },
+  { czech: "Platím kartou", phonetic: "PLAH-teem KAR-toh", english: "I'm paying by card", category: "shopping", tip: "Cards are widely accepted, but carry some Czech koruna (Kč) for smaller shops." },
+  { czech: "Máte…?", phonetic: "MAH-teh", english: "Do you have…?", category: "shopping", tip: "Fill in whatever you're looking for after." },
+  { czech: "Jen se dívám", phonetic: "yen seh DEE-vahm", english: "Just browsing", category: "shopping", tip: "Polite way to deflect a sales assistant." },
+
+  // SOCIAL / POLITENESS
+  { czech: "S dovolením", phonetic: "zdoh-voh-LEH-nyeem", english: "Excuse me (to pass)", category: "social", tip: "Use when squeezing past someone in a crowded tram or market." },
+  { czech: "To je krásné", phonetic: "toh yeh KRAHS-neh", english: "That's beautiful", category: "social", tip: "Great for admiring the architecture — and Prague has plenty of it." },
+  { czech: "Rád/Ráda vás poznávám", phonetic: "rahd / RAH-dah vahs POZ-nah-vahm", english: "Nice to meet you (m/f)", category: "social", tip: "Use Rád if you're male, Ráda if you're female." },
+  { czech: "Přeji vám hezký den", phonetic: "PZHEH-yee vahm HEZ-kee den", english: "Have a nice day", category: "social", tip: "A lovely parting phrase — always well received." },
+];
+
+let activeCategory = 'all';
+let searchTerm = '';
+
+function renderCards(data) {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  if (data.length === 0) {
+    grid.innerHTML = '<p class="no-results">No phrases found. Try a different search.</p>';
+    return;
+  }
+  data.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.animationDelay = `${i * 0.04}s`;
+    card.innerHTML = `
+      <div class="card-category">${categoryLabel(p.category)}</div>
+      <div class="card-czech">${p.czech}</div>
+      <div class="card-phonetic">[ ${p.phonetic} ]</div>
+      <div class="card-english">${p.english}</div>
+      ${p.tip ? `<div class="card-tip">✦ ${p.tip}</div>` : ''}
+      <button class="audio-btn" onclick="speak('${encodeURIComponent(p.czech)}', this)" title="Hear pronunciation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        Hear it
+      </button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function categoryLabel(cat) {
+  const map = { essentials:'Essentials', greetings:'Greetings', food:'Food & Drink', navigation:'Getting Around', shopping:'Shopping', social:'Being Polite' };
+  return map[cat] || cat;
+}
+
+function getFiltered() {
+  return phrases.filter(p => {
+    const catMatch = activeCategory === 'all' || p.category === activeCategory;
+    const q = searchTerm.toLowerCase();
+    const textMatch = !q || p.czech.toLowerCase().includes(q) || p.english.toLowerCase().includes(q) || p.phonetic.toLowerCase().includes(q);
+    return catMatch && textMatch;
+  });
+}
+
+function filterCat(btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  activeCategory = btn.dataset.cat;
+  renderCards(getFiltered());
+}
+
+function filterSearch() {
+  searchTerm = document.getElementById('searchBox').value;
+  renderCards(getFiltered());
+}
+
+function speak(encodedText, btn) {
+  const text = decodeURIComponent(encodedText);
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'cs-CZ';
+    utter.rate = 0.85;
+    btn.classList.add('playing');
+    utter.onend = () => btn.classList.remove('playing');
+    utter.onerror = () => btn.classList.remove('playing');
+    window.speechSynthesis.speak(utter);
+  } else {
+    btn.textContent = '(Audio not supported in this browser)';
+  }
+}
+
+function shareSheet() {
+  const url = window.location.href;
+  if (navigator.share) {
+    navigator.share({ title: 'Czech Cheat Sheet for Prague', url });
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => showToast());
+  } else {
+    prompt('Copy this link to share:', url);
+  }
+}
+
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// Initial render
+renderCards(getFiltered());
+</script>
+</body>
+</html>
